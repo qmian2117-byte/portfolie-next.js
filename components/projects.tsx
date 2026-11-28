@@ -15,40 +15,91 @@ interface Project {
   stars?: number;
   forks?: number;
   isFeatured?: boolean;
+  categoryLabel?: string;
+  metric?: string;
 }
 
 const featuredProjects: Project[] = [
   {
-    name: "AI-Face — 3D Facial Measurement API",
+    name: "BERT-Based Financial News & Market Prediction",
     description:
-      "A computer-vision backend measuring facial dimensions in millimeters using MediaPipe's 478-point 3D face mesh. Validated 98.28% accuracy across a 100-trial benchmark.",
+      "Multimodal financial market prediction system combining BERT semantic news embeddings with NER-extracted financial features, feature fusion, class-imbalance augmentation, and ML classifiers.",
+    tech: ["Python", "BERT", "NLP", "NER", "Feature Fusion", "ML Classifiers"],
+    githubUrl: "https://github.com/qmian2117-byte",
+    isFeatured: true,
+    categoryLabel: "NLP & FinTech ML",
+    metric: "Multimodal BERT + NER",
+  },
+  {
+    name: "Stock Market Abnormal Movement Detection",
+    description:
+      "Machine-learning system detecting SPIKE, CRASH, and NEUTRAL regimes from noisy minute-level US stock OHLCV data using technical features, PCA, and Logistic Regression, Random Forest, and Gradient Boosting evaluated via F1 & ROC-AUC.",
+    tech: ["Python", "Pandas", "scikit-learn", "PCA", "ML Classifiers"],
+    githubUrl: "https://github.com/qmian2117-byte",
+    isFeatured: true,
+    categoryLabel: "Quantitative ML",
+    metric: "SPIKE / CRASH Detection",
+  },
+  {
+    name: "AI-Face — Real-Time 3D Facial Measurement API",
+    description:
+      "Computer-vision backend measuring facial dimensions in millimeters using MediaPipe's 478-point 3D face mesh. Validated 98.28% PD accuracy across 100 trials—outperforming a leading commercial tool by 60%+—with quality gates and multi-frame averaging.",
     tech: ["Node.js", "Express.js", "Python", "MediaPipe", "OpenCV"],
     githubUrl: "https://github.com/qmian2117-byte",
     isFeatured: true,
+    categoryLabel: "Computer Vision API",
+    metric: "98.28% PD Accuracy",
   },
   {
-    name: "Instagram AI Automation Agent",
+    name: "Instagram AI Automation Agent — RAG Chatbot",
     description:
-      "A live multi-tool AI agent automating Instagram DM conversations with a RAG catalog search pipeline (pgvector) and GPT-4o-mini tool orchestration.",
-    tech: ["n8n", "OpenAI API", "Supabase", "pgvector", "Python"],
+      "Live multi-tool AI agent automating Instagram DM conversations for a retail fashion brand with OpenAI text-embedding-3-small + Supabase pgvector RAG, GPT-4o-mini tool orchestration, voice transcription, and payment image verification.",
+    tech: ["n8n", "OpenAI API", "Supabase", "pgvector", "Instagram Graph API"],
     githubUrl: "https://github.com/qmian2117-byte",
     isFeatured: true,
+    categoryLabel: "Production AI Agent",
+    metric: "Live End-to-End RAG",
   },
   {
-    name: "TaskFlow — Real-Time Manager",
+    name: "TaskFlow — Full-Stack Project Management App",
     description:
-      "A full-stack project management platform supporting real-time updates via Socket.io, task board status, team collaboration, and responsive UX.",
-    tech: ["React.js", "Node.js", "Express.js", "Socket.io", "CSS3"],
+      "Production-ready project management platform with real-time updates via Socket.io, task boards, team collaboration, live notifications, authentication, and role-based access control.",
+    tech: ["React.js", "Node.js", "Express.js", "Socket.io", "REST APIs"],
     githubUrl: "https://github.com/qmian2117-byte",
     isFeatured: true,
+    categoryLabel: "Full-Stack SaaS",
+    metric: "Real-Time Socket.io",
   },
   {
-    name: "AI Academy — LMS Platform & CMS",
+    name: "AI Academy — Online Course Platform & CMS",
     description:
-      "An e-learning platform containing public course listings, instructor profiles, JWT authentication middleware, and instructor CRUD panel management.",
+      "Full-stack e-learning platform featuring a public course catalog, instructor profiles, secure admin CMS, JWT authentication, rate-limiting, and input validation middleware.",
     tech: ["Node.js", "Express.js", "MySQL", "JWT", "REST APIs"],
     githubUrl: "https://github.com/qmian2117-byte",
     isFeatured: true,
+    categoryLabel: "Backend & CMS",
+    metric: "JWT + Rate-Limited API",
+  },
+  {
+    name: "E-Commerce Web Application",
+    description:
+      "Full-stack e-commerce platform with product listing, shopping cart, and order management workflows backed by a relational MySQL database.",
+    tech: ["HTML5", "CSS3", "JavaScript", "Node.js", "MySQL"],
+    githubUrl: "https://github.com/qmian2117-byte",
+    isFeatured: true,
+    categoryLabel: "Full-Stack Web",
+    metric: "MySQL Order Engine",
+  },
+  {
+    name: "Personal Portfolio Website",
+    description:
+      "Responsive developer portfolio showcasing AI engineering projects, ML pipelines, technical skills, and experience, built with Next.js and deployed on Vercel.",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vercel"],
+    githubUrl: "https://github.com/qmian2117-byte/portfolie-next.js",
+    liveUrl: "https://myportfolio-one-sand-gek0bmt5a4.vercel.app/",
+    isFeatured: true,
+    categoryLabel: "Next.js App",
+    metric: "Live on Vercel",
   },
 ];
 
@@ -92,11 +143,16 @@ export function Projects() {
       const techLower = project.tech.map((t) => t.toLowerCase());
 
       const isAI =
-        techLower.some((t) => ["python", "n8n", "ai", "machine learning", "automation", "langchain"].includes(t)) ||
+        techLower.some((t) =>
+          ["python", "n8n", "ai", "bert", "nlp", "ner", "pca", "scikit-learn", "ml classifiers", "mediapipe", "opencv", "pgvector", "openai api", "machine learning", "automation", "langchain"].includes(t)
+        ) ||
         nameLower.includes("ai") ||
+        nameLower.includes("bert") ||
+        nameLower.includes("stock") ||
         nameLower.includes("agent") ||
         descLower.includes("automation") ||
         descLower.includes("n8n") ||
+        descLower.includes("rag") ||
         descLower.includes("agent");
 
       const isBackend =
@@ -274,18 +330,29 @@ export function Projects() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.3 }}
-                  className="flex flex-col justify-between overflow-hidden border border-border bg-card rounded-2xl shadow-sm hover:border-indigo-500/20 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 group"
+                  className="flex flex-col justify-between overflow-hidden border border-border/80 bg-card/80 backdrop-blur-sm rounded-2xl shadow-sm hover:border-indigo-500/40 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 transition-all duration-300 group"
                 >
                   {/* Top Premium Gradient Banner */}
                   <a
-                    href="https://github.com/qmian2117-byte"
+                    href={project.liveUrl || project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full cursor-pointer"
                   >
-                    <div className={`relative h-28 w-full bg-gradient-to-br ${getGradientForProject(idx)} flex items-center justify-center border-b border-border/20 font-mono text-indigo-500/25 dark:text-indigo-400/20 select-none text-2xl font-extrabold uppercase tracking-widest group-hover:scale-102 transition-transform duration-300`}>
-                      <Code className="absolute left-3.5 top-3.5 h-4 w-4 opacity-35" />
-                      {getProjectInitials(project.name)}
+                    <div className={`relative h-24 w-full bg-gradient-to-br ${getGradientForProject(idx)} flex items-center justify-between px-5 border-b border-border/30 select-none overflow-hidden`}>
+                      <div className="flex items-center gap-2 z-10">
+                        <div className="rounded-lg bg-background/80 backdrop-blur-sm border border-border/60 p-1.5 text-indigo-500">
+                          <Code className="h-4 w-4" />
+                        </div>
+                        <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-foreground/80">
+                          {project.categoryLabel || getProjectInitials(project.name)}
+                        </span>
+                      </div>
+                      {project.metric && (
+                        <span className="z-10 rounded-full border border-indigo-500/30 bg-background/85 backdrop-blur-sm px-2.5 py-1 text-[10px] font-mono font-semibold text-indigo-600 dark:text-indigo-400 shadow-sm">
+                          {project.metric}
+                        </span>
+                      )}
                     </div>
                   </a>
 
@@ -293,7 +360,7 @@ export function Projects() {
                     {/* Title & Icon */}
                     <div className="flex items-start justify-between gap-4 mb-3">
                       <a
-                        href="https://github.com/qmian2117-byte"
+                        href={project.liveUrl || project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group/link flex-1 cursor-pointer"
@@ -342,8 +409,19 @@ export function Projects() {
 
                       {/* Links */}
                       <div className="flex gap-2">
+                        {project.liveUrl && (
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-lg border border-border bg-card p-1.5 text-muted-foreground hover:border-indigo-500 hover:text-indigo-500 transition-colors shadow-sm"
+                            title="Live Demo"
+                          >
+                            <ExternalLink className="h-4.5 w-4.5" />
+                          </a>
+                        )}
                         <a
-                          href="https://github.com/qmian2117-byte"
+                          href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="rounded-lg border border-border bg-card p-1.5 text-muted-foreground hover:border-indigo-500 hover:text-indigo-500 transition-colors shadow-sm"

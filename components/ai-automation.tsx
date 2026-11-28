@@ -15,45 +15,45 @@ interface AutomationCard {
 
 const automationCards: AutomationCard[] = [
   {
-    title: "Autonomous AI Agents",
+    title: "LLM Agents & RAG Pipelines",
     description:
-      "Deploying task-oriented agents that reason, plan, and call tools. Utilizing memory vector stores and structured outputs for consistent API behaviors.",
+      "Deploying live multi-tool AI agents that handle end-to-end customer conversations, product Q&A, order workflows, and semantic catalog retrieval using vector databases.",
     icon: <Bot className="h-6 w-6 text-indigo-500" />,
-    tags: ["LangChain", "OpenAI", "Autogen", "Embeddings"],
+    tags: ["OpenAI API", "Supabase pgvector", "RAG", "n8n"],
     gradient: "from-indigo-500/10 to-purple-500/10 dark:from-indigo-500/20 dark:to-purple-500/10",
     features: [
-      "Agentic reasoning & task planning",
-      "Short-term/Long-term database memory",
-      "Function calling & external tool use",
-      "Structured schema output enforcement"
+      "Semantic retrieval with text-embedding-3-small & pgvector",
+      "GPT-4o-mini multi-tool orchestration & web search",
+      "Voice transcription & image-based verification",
+      "Automated Instagram DM, Gmail & Sheets workflows"
     ]
   },
   {
-    title: "n8n Workflow Automation",
+    title: "BERT, NLP & ML Prediction Systems",
     description:
-      "Orchestrating complex, event-triggered backend processes. Connecting messaging Webhooks, database queries, and AI nodes to automate business tasks.",
-    icon: <GitBranch className="h-6 w-6 text-indigo-500" />,
-    tags: ["n8n", "Webhooks", "REST APIs", "Triggers"],
+      "Engineering multimodal NLP and machine-learning pipelines combining transformer embeddings, named entity recognition, and structured market features.",
+    icon: <Cpu className="h-6 w-6 text-indigo-500" />,
+    tags: ["PyTorch", "BERT", "NER", "scikit-learn", "PCA"],
     gradient: "from-purple-500/10 to-pink-500/10 dark:from-purple-500/20 dark:to-pink-500/10",
     features: [
-      "Complex logic conditional branching",
-      "Dynamic data mapping & transformation",
-      "Third-party REST API integrations",
-      "Error recovery & alert notifications"
+      "BERT semantic representations & NER feature fusion",
+      "OHLCV feature engineering & PCA dimensionality reduction",
+      "SPIKE / CRASH / NEUTRAL market regime detection",
+      "Class-imbalance handling & Precision/F1/ROC-AUC evaluation"
     ]
   },
   {
-    title: "Data Pipelines & Python Scripting",
+    title: "Computer Vision & Service Bridges",
     description:
-      "Developing optimized Python routines for scraping, cleaning, and model ingestion. Setting up automated data-streams and scheduler scripts.",
-    icon: <Cpu className="h-6 w-6 text-indigo-500" />,
-    tags: ["Python", "Pandas", "Scikit-Learn", "APIs"],
+      "Building high-precision Python computer-vision backends bridged seamlessly with Node.js/Express APIs for real-time production reliability.",
+    icon: <GitBranch className="h-6 w-6 text-indigo-500" />,
+    tags: ["MediaPipe", "OpenCV", "Python", "Node.js"],
     gradient: "from-blue-500/10 to-indigo-500/10 dark:from-blue-500/20 dark:to-indigo-500/10",
     features: [
-      "Dynamic web scraping & API ingestion",
-      "Custom Pandas cleaning transformations",
-      "Machine Learning prediction model pipelines",
-      "Cron-based schedule script managers"
+      "478-point 3D face mesh millimeter measurements",
+      "98.28% validated pupillary-distance accuracy",
+      "Head-pose, blur & lighting quality gates",
+      "Multi-frame averaging & Node.js/Python bridge APIs"
     ]
   }
 ];

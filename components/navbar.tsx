@@ -11,6 +11,7 @@ const navItems = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
   { label: "Skills", href: "#skills" },
+  { label: "AI & ML", href: "#ai-automation" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
   { label: "Contact", href: "#contact" },
@@ -109,6 +110,12 @@ export function Navbar() {
 
         {/* Actions */}
         <div className="flex items-center gap-3">
+          <a
+            href="#contact"
+            className="hidden md:inline-flex items-center rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-indigo-500/25 hover:from-indigo-500 hover:to-purple-500 transition-all"
+          >
+            Hire Me
+          </a>
           {mounted && (
             <Button
               variant="ghost"

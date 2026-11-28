@@ -13,10 +13,10 @@ interface StatItem {
 }
 
 const stats: StatItem[] = [
-  { value: 15, suffix: "+", label: "Projects Completed" },
-  { value: 20, suffix: "+", label: "Technologies Mastered" },
-  { value: 500, suffix: "+", label: "GitHub Contributions" },
-  { value: 2, suffix: "", label: "Years Self-Learning/Coding" },
+  { value: 8, suffix: "+", label: "Featured Production Projects" },
+  { value: 6, suffix: "", label: "Internships & Apprenticeships" },
+  { value: 98, suffix: "%", label: "CV Measurement Accuracy" },
+  { value: 25, suffix: "+", label: "Technologies & Frameworks" },
 ];
 
 export function About() {
@@ -62,18 +62,13 @@ export function About() {
               My Philosophy as a Developer
             </h3>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              I am Abdul Qadeer, a Full-Stack Developer and AI &amp; Automation Engineer based in Sargodha, Pakistan.
-              My engineering philosophy revolves around combining robust backend architectures, dynamic cloud systems,
-              and elegant frontend design to build premium software products.
+              I am Abdul Qadeer, an AI Engineer and Full-Stack Developer based in Sargodha, Pakistan, with 5+ internships and apprenticeships across AI/ML engineering and full-stack web development.
             </p>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              I specialize in constructing highly scalable Next.js and React applications, designing efficient database systems 
-              with PostgreSQL, Supabase, and Prisma ORM, and engineering secure Node.js &amp; Express REST APIs.
+              I specialize in production AI automation systems—building multimodal BERT-based NLP &amp; NER pipelines, ML financial market prediction models, RAG chatbots with Supabase pgvector, autonomous n8n LLM agents, and real-time computer-vision APIs (98.28% measurement accuracy).
             </p>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Additionally, I am passionate about AI and workflow automation—deploying autonomous AI agents, orchestrating complex 
-              workflows in n8n, scripting Python pipelines, and implementing Machine Learning frameworks (computer vision, deep learning). I adhere to clean code, 
-              SOLID principles, and reusable architectures to build scalable, production-grade applications.
+              On the web engineering side, I build scalable full-stack applications with Node.js, Express.js, React, Next.js, PostgreSQL, MySQL, and MongoDB—comfortable owning every feature end-to-end from database schema and ML pipeline to deployed UI.
             </p>
 
             {/* Quick Personal Info Cards */}
@@ -98,14 +93,14 @@ export function About() {
                 <Code className="h-4.5 w-4.5 text-indigo-500 shrink-0" />
                 <div>
                   <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Focus Area</div>
-                  <div className="text-sm font-semibold text-foreground">Full-Stack &amp; AI Automation</div>
+                  <div className="text-sm font-semibold text-foreground">AI Engineering &amp; Full-Stack</div>
                 </div>
               </div>
               <div className="flex items-center gap-3 border border-border/50 bg-card rounded-xl p-3 shadow-sm hover:border-indigo-500/20 transition-all duration-300">
                 <Terminal className="h-4.5 w-4.5 text-indigo-500 shrink-0" />
                 <div>
                   <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">Core Stack</div>
-                  <div className="text-sm font-semibold text-foreground">Next.js, Prisma, n8n, Python</div>
+                  <div className="text-sm font-semibold text-foreground">PyTorch, BERT, RAG, Next.js, Node.js</div>
                 </div>
               </div>
             </div>

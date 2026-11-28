@@ -16,36 +16,68 @@ interface TimelineItem {
 const experienceData: TimelineItem[] = [
   {
     id: 1,
-    title: "Web Developer (Remote)",
-    subtitle: "Glacier Agency",
-    location: "Remote",
-    date: "Jan 2026 - Mar 2026",
+    title: "AI Engineer — Internship",
+    subtitle: "LimeoX LLC",
+    location: "Sargodha, Pakistan · On-site",
+    date: "Sep 2026 – Present",
     description: [
-      "Built and maintained responsive client websites (HTML, CSS, JavaScript, Node.js) integrated with backend REST APIs across 5+ live projects.",
-      "Debugged and optimized front-end performance, resolving 15+ UI/UX issues reported by clients.",
-      "Collaborated closely with cross-functional project teams to deliver elegant client portfolio designs."
+      "Continuing production AI/ML engineering work at LimeoX LLC following the initial apprenticeship.",
+      "Building and refining transformer-based NLP, LLM, and Retrieval-Augmented Generation (RAG) workflows for real-world applications."
     ],
   },
   {
     id: 2,
-    title: "Software Developer Intern",
-    subtitle: "Coetexis Solution Hub Pvt. Ltd.",
-    location: "Pakistan (Hybrid)",
-    date: "Oct 2025 - Jan 2026",
+    title: "AI Engineer — Apprenticeship",
+    subtitle: "LimeoX LLC",
+    location: "Sargodha, Pakistan · On-site",
+    date: "Jul 2026 – Aug 2026",
     description: [
-      "Built backend features and RESTful APIs in Node.js, collaborating directly with frontend developers for end-to-end integration.",
-      "Identified and fixed 20+ bugs during staging testing, improving application stability ahead of release."
+      "Worked on AI/ML engineering tasks using PyTorch and transformer-based architectures, supporting LLM development and fine-tuning workflows.",
+      "Contributed to Retrieval-Augmented Generation (RAG) pipeline work, integrating language models with external knowledge sources for context-aware outputs."
     ],
   },
   {
     id: 3,
-    title: "Assistant Web Developer (Intern)",
-    subtitle: "DeveloperHub.com",
-    location: "Pakistan",
-    date: "2024 - 2025",
+    title: "MERN Stack Developer — Internship",
+    subtitle: "Dafi Labs (in collaboration with EmpRadar.ai)",
+    location: "Remote",
+    date: "Jul 2026 – Aug 2026",
     description: [
-      "Developed and maintained responsive web pages (HTML, CSS, JavaScript) following clean-code principles and team code-review practices.",
-      "Supported backend integration tasks within an Agile team workflow environment."
+      "Completed a MERN stack (MongoDB, Express.js, React, Node.js) internship as part of a 70+ member developer cohort, building hands-on experience with modern full-stack web development workflows.",
+      "Collaborated with a distributed team on real-world development tasks, applying problem-solving and Node.js skills in a production-style project setting."
+    ],
+  },
+  {
+    id: 4,
+    title: "Full Stack Developer — Internship",
+    subtitle: "Glacier Digital",
+    location: "Remote",
+    date: "Jan 2026 – Mar 2026",
+    description: [
+      "Built and maintained responsive client websites (HTML, CSS, JavaScript, Node.js) integrated with backend REST APIs across 5+ live projects.",
+      "Debugged and optimized front-end performance, resolving 15+ UI/UX issues reported by clients."
+    ],
+  },
+  {
+    id: 5,
+    title: "Full-Stack Web Developer — Internship",
+    subtitle: "Cortexis Solution Hub Pvt. Ltd.",
+    location: "Remote",
+    date: "Oct 2025 – Jan 2026",
+    description: [
+      "Built backend features and RESTful APIs in Node.js, collaborating directly with frontend developers for end-to-end integration.",
+      "Identified and fixed 20+ bugs during testing, improving application stability ahead of release."
+    ],
+  },
+  {
+    id: 6,
+    title: "Full-Stack Developer — Internship",
+    subtitle: "DevelopersHub Corporation",
+    location: "Islamabad, Pakistan · Remote",
+    date: "Jul 2025 – Sep 2025",
+    description: [
+      "Developed and maintained web pages (HTML, CSS, JavaScript) following clean-code and team code-review practices.",
+      "Supported backend integration tasks within an Agile team workflow."
     ],
   },
 ];
@@ -54,12 +86,12 @@ const educationData: TimelineItem[] = [
   {
     id: 1,
     title: "BS Computer Science",
-    subtitle: "University of Education, Pakistan",
-    location: "Pakistan",
-    date: "2023 - Expected 2027",
+    subtitle: "University of Education, Lahore",
+    location: "Lahore, Pakistan",
+    date: "2023 – Expected 2027",
     description: [
-      "Studying core programming paradigms: Data Structures, Algorithms, Software Engineering, Database Systems, and Object-Oriented Programming.",
-      "Applying software engineering methodologies in Agile-driven academic project environments."
+      "Core focus in C++, Object-Oriented Programming, Data Structures & Algorithms, Database Systems, Machine Learning, and Software Engineering.",
+      "Languages: English, Urdu, and Punjabi."
     ],
   },
 ];
@@ -151,12 +183,20 @@ export function Timeline() {
                   </div>
 
                   {/* Timeline Card */}
-                  <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-sm hover:border-indigo-500/25 hover:shadow-md hover:shadow-indigo-500/[0.01] transition-all duration-300">
+                  <div className="rounded-2xl border border-border/70 bg-card/80 backdrop-blur-sm p-6 shadow-sm hover:border-indigo-500/40 hover:shadow-xl hover:shadow-indigo-500/10 transition-all duration-300">
                     <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
                       <div>
-                        <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-indigo-500 transition-colors">
-                          {item.title}
-                        </h3>
+                        <div className="flex flex-wrap items-center gap-2.5">
+                          <h3 className="text-lg sm:text-xl font-bold text-foreground group-hover:text-indigo-500 transition-colors">
+                            {item.title}
+                          </h3>
+                          {item.date.includes("Present") && (
+                            <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                              Current
+                            </span>
+                          )}
+                        </div>
                         <div className="text-sm font-semibold text-indigo-500/90 dark:text-indigo-400/90 mt-1">
                           {item.subtitle}
                         </div>

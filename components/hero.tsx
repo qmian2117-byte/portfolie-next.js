@@ -24,11 +24,11 @@ export function Hero() {
   };
 
   const roles = [
+    "AI Engineer",
     "Full-Stack Developer",
-    "AI & Automation Engineer",
-    "React / Next.js Developer",
-    "Node.js Backend Developer",
-    "Workflow Automation Specialist"
+    "LLM Agents & RAG Architect",
+    "NLP & Machine Learning Engineer",
+    "Node.js / Next.js Developer"
   ];
 
   return (
@@ -38,6 +38,9 @@ export function Hero() {
     >
       {/* Premium Neural Background Animation */}
       <NeuralBackground />
+
+      {/* Ambient Aurora Glow */}
+      <div className="pointer-events-none absolute -top-24 left-1/2 -z-10 h-[420px] w-[680px] -translate-x-1/2 rounded-full bg-gradient-to-tr from-indigo-500/20 via-purple-500/15 to-cyan-500/10 blur-3xl dark:from-indigo-500/25 dark:via-purple-500/20 dark:to-cyan-500/10" />
 
       {/* Grid Pattern Background */}
       <div className="absolute inset-0 -z-20 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:5rem_5rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-[0.03] dark:opacity-[0.07]" />
@@ -82,7 +85,7 @@ export function Hero() {
             variants={itemVariants}
             className="max-w-2xl text-sm text-muted-foreground/80 sm:text-base md:text-lg leading-relaxed font-normal"
           >
-            I am a Full-Stack Developer specializing in Node.js/React applications and production AI automation systems (LLM agents, RAG pipelines, computer vision). Comfortable owning features from database schema to deployed UI.
+            AI Engineer and Full-Stack Developer with 5+ internships/apprenticeships, specializing in production AI systems (LLM agents, RAG pipelines, BERT-based NLP, ML prediction models, computer vision) and Node.js/React applications. Comfortable owning features from database schema to deployed UI.
           </motion.p>
 
           {/* Social Links */}
@@ -120,22 +123,53 @@ export function Hero() {
             className="flex flex-col sm:flex-row gap-4 mt-4"
           >
             <a href="#projects">
-              <Button size="lg" className="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-md shadow-indigo-600/10 hover:shadow-indigo-600/20 transition-all duration-300">
+              <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold shadow-lg shadow-indigo-600/25 hover:shadow-indigo-500/40 transition-all duration-300">
                 Explore My Work
                 <ArrowRight className="ml-1.5 h-4 w-4" />
               </Button>
             </a>
             <a href="#contact">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto font-semibold border-border hover:bg-muted/30">
+              <Button variant="outline" size="lg" className="w-full sm:w-auto font-semibold border-border/80 bg-card/60 backdrop-blur-sm hover:border-indigo-500/50 hover:bg-indigo-500/5">
                 Get In Touch
               </Button>
             </a>
             <a href="/Abdul_Qadeer_CV.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex">
-              <Button variant="ghost" size="lg" className="w-full sm:w-auto border border-dashed border-border text-muted-foreground hover:text-foreground hover:bg-transparent">
+              <Button variant="ghost" size="lg" className="w-full sm:w-auto border border-dashed border-border/80 text-muted-foreground hover:border-indigo-500/50 hover:text-foreground hover:bg-indigo-500/5">
                 <Download className="mr-1.5 h-4 w-4" />
                 Resume (CV)
               </Button>
             </a>
+          </motion.div>
+
+          {/* Key Proof Highlights */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 w-full max-w-3xl"
+          >
+            <div className="rounded-xl border border-border/60 bg-card/60 backdrop-blur-md px-4 py-3 text-center shadow-sm hover:border-indigo-500/30 transition-colors">
+              <div className="text-lg font-extrabold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                98.28%
+              </div>
+              <div className="text-[11px] font-medium text-muted-foreground mt-0.5">
+                3D CV Measurement Accuracy
+              </div>
+            </div>
+            <div className="rounded-xl border border-border/60 bg-card/60 backdrop-blur-md px-4 py-3 text-center shadow-sm hover:border-indigo-500/30 transition-colors">
+              <div className="text-lg font-extrabold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                BERT · RAG · Agents
+              </div>
+              <div className="text-[11px] font-medium text-muted-foreground mt-0.5">
+                Production AI &amp; NLP Pipelines
+              </div>
+            </div>
+            <div className="rounded-xl border border-border/60 bg-card/60 backdrop-blur-md px-4 py-3 text-center shadow-sm hover:border-indigo-500/30 transition-colors">
+              <div className="text-lg font-extrabold bg-gradient-to-r from-indigo-500 to-purple-500 bg-clip-text text-transparent">
+                6 Roles
+              </div>
+              <div className="text-[11px] font-medium text-muted-foreground mt-0.5">
+                AI &amp; Full-Stack Internships
+              </div>
+            </div>
           </motion.div>
         </motion.div>
       </div>

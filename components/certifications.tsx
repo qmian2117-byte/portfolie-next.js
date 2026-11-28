@@ -72,39 +72,42 @@ export function Certifications() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto"
         >
           {certifications.map((cert, idx) => (
             <motion.div
               key={idx}
               variants={fadeInVariants}
-              className="flex flex-col justify-between p-6 border border-border bg-card rounded-2xl shadow-sm hover:border-indigo-500/20 hover:shadow-md hover:shadow-indigo-500/[0.01] transition-all duration-300 group"
+              className="relative overflow-hidden flex flex-col justify-between p-6 border border-border/80 bg-card/80 backdrop-blur-sm rounded-2xl shadow-sm hover:border-indigo-500/40 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-0.5 transition-all duration-300 group"
             >
+              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-500 opacity-60 group-hover:opacity-100 transition-opacity" />
               <div>
                 {/* Certification Icon Emblem */}
-                <div className="flex items-center gap-3 mb-5">
-                  <div className="rounded-xl bg-indigo-500/5 p-3 text-indigo-500 shrink-0 dark:bg-indigo-500/10">
+                <div className="flex items-center gap-3.5 mb-5">
+                  <div className="rounded-xl bg-gradient-to-br from-indigo-500/15 to-purple-500/15 border border-indigo-500/20 p-3 text-indigo-500 shrink-0">
                     <ShieldCheck className="h-6 w-6" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono font-bold tracking-wider text-indigo-500/80 uppercase">
+                    <span className="text-[10px] font-mono font-bold tracking-wider text-indigo-500 uppercase">
                       {cert.issuer}
                     </span>
-                    <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-indigo-500 transition-colors leading-snug">
+                    <h3 className="text-sm sm:text-base font-bold text-foreground group-hover:text-indigo-500 transition-colors leading-snug mt-0.5">
                       {cert.title}
                     </h3>
                   </div>
                 </div>
 
                 {/* Details list */}
-                <div className="space-y-2 mt-4 text-xs sm:text-sm text-muted-foreground border-t border-border/40 pt-4">
-                  <div className="flex justify-between">
-                    <span className="font-medium text-muted-foreground/75">Issue Date:</span>
-                    <span className="font-semibold text-foreground/90">{cert.date}</span>
-                  </div>
+                <div className="flex items-center justify-between mt-4 text-xs sm:text-sm text-muted-foreground border-t border-border/40 pt-4">
+                  <span className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-medium text-xs">
+                    <CheckCircle className="h-3.5 w-3.5" />
+                    Verified Credential
+                  </span>
+                  <span className="font-mono text-xs font-semibold text-foreground/90 bg-muted px-2.5 py-0.5 rounded-md">
+                    {cert.date}
+                  </span>
                 </div>
               </div>
-
             </motion.div>
           ))}
         </motion.div>

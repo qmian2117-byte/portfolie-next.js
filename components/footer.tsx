@@ -30,7 +30,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-normal max-w-sm">
-              Full-Stack Developer &amp; AI &amp; Automation Engineer specializing in Next.js, Supabase databases, AI agent models, and workflow automation architectures.
+              AI Engineer &amp; Full-Stack Developer specializing in LLM agents, RAG pipelines, BERT/NLP, ML prediction models, computer vision, and Node.js/Next.js applications.
             </p>
           </div>
 
@@ -63,6 +63,12 @@ export function Footer() {
               <div className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 text-indigo-500" />
                 <span>Sargodha, Pakistan</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 text-indigo-500" />
+                <a href="tel:+923428762481" className="hover:text-indigo-500 transition-colors">
+                  +92 342 8762481
+                </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-indigo-500" />

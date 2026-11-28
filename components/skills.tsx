@@ -17,15 +17,36 @@ interface SkillCategory {
 
 const skillCategories: SkillCategory[] = [
   {
+    title: "AI & Automation",
+    icon: <Brain className="h-5 w-5 text-indigo-500" />,
+    skills: [
+      { name: "OpenAI API", level: 92 },
+      { name: "RAG Pipelines", level: 90 },
+      { name: "LLM Agents", level: 90 },
+      { name: "n8n Workflow Automation", level: 90 },
+      { name: "Supabase (pgvector) & Embeddings", level: 88 },
+    ],
+  },
+  {
+    title: "Machine Learning & NLP",
+    icon: <Brain className="h-5 w-5 text-indigo-500" />,
+    skills: [
+      { name: "Python (NumPy, Pandas)", level: 90 },
+      { name: "PyTorch & Transformers", level: 85 },
+      { name: "BERT / NLP / NER", level: 88 },
+      { name: "scikit-learn & PCA", level: 85 },
+      { name: "Deep Learning / MediaPipe / OpenCV", level: 85 },
+    ],
+  },
+  {
     title: "Backend Development",
     icon: <Server className="h-5 w-5 text-indigo-500" />,
     skills: [
       { name: "Node.js", level: 90 },
-      { name: "Express.js", level: 85 },
-      { name: "PHP / Laravel", level: 80 },
+      { name: "Express.js", level: 88 },
       { name: "REST APIs", level: 90 },
-      { name: "MongoDB", level: 80 },
-      { name: "MySQL / PostgreSQL", level: 85 },
+      { name: "PostgreSQL & MySQL", level: 85 },
+      { name: "MongoDB", level: 82 },
     ],
   },
   {
@@ -33,39 +54,26 @@ const skillCategories: SkillCategory[] = [
     icon: <Code2 className="h-5 w-5 text-indigo-500" />,
     skills: [
       { name: "React.js / Next.js", level: 90 },
-      { name: "Vue.js", level: 75 },
+      { name: "Vue.js", level: 78 },
       { name: "JavaScript", level: 90 },
       { name: "HTML5 / CSS3", level: 95 },
       { name: "Tailwind CSS", level: 95 },
     ],
   },
   {
-    title: "AI & Automation",
-    icon: <Brain className="h-5 w-5 text-indigo-500" />,
+    title: "CS Fundamentals",
+    icon: <Database className="h-5 w-5 text-indigo-500" />,
     skills: [
-      { name: "OpenAI API", level: 90 },
-      { name: "RAG Pipelines", level: 90 },
-      { name: "LLM Agents", level: 85 },
-      { name: "n8n Workflow Automation", level: 90 },
-      { name: "Supabase (pgvector)", level: 85 },
-    ],
-  },
-  {
-    title: "Machine Learning",
-    icon: <Brain className="h-5 w-5 text-indigo-500" />,
-    skills: [
-      { name: "Python (NumPy, Pandas)", level: 85 },
-      { name: "scikit-learn", level: 80 },
-      { name: "Deep Learning", level: 75 },
-      { name: "MediaPipe", level: 85 },
-      { name: "OpenCV", level: 80 },
+      { name: "C++", level: 85 },
+      { name: "Object-Oriented Programming", level: 90 },
+      { name: "Data Structures & Algorithms", level: 85 },
     ],
   },
   {
     title: "Tools & Ecosystem",
     icon: <Settings className="h-5 w-5 text-indigo-500" />,
     skills: [
-      { name: "Git / GitHub", level: 90 },
+      { name: "Git / GitHub", level: 92 },
       { name: "Claude Code", level: 95 },
       { name: "GitHub Copilot", level: 95 },
       { name: "Agile Teamwork", level: 90 },
@@ -118,9 +126,7 @@ export function Skills() {
             <motion.div
               key={idx}
               variants={fadeInVariants}
-              className={`p-6 border border-border bg-card rounded-2xl shadow-sm hover:border-indigo-500/20 hover:shadow-md hover:shadow-indigo-500/[0.01] transition-all duration-300 ${
-                idx === 4 ? "md:col-span-2 lg:col-span-1" : ""
-              }`}
+              className="p-6 border border-border bg-card rounded-2xl shadow-sm hover:border-indigo-500/20 hover:shadow-md hover:shadow-indigo-500/[0.01] transition-all duration-300"
             >
               {/* Category Header */}
               <div className="flex items-center gap-3 border-b border-border/40 pb-4 mb-5">
