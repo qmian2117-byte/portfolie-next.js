@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, Star, GitFork, AlertCircle, Loader2, Search, Filter, Code } from "lucide-react";
+import { ExternalLink, Search, Filter, Code } from "lucide-react";
 import { GithubIcon } from "@/components/icons";
-import { Button } from "@/components/ui/button";
 
 interface Project {
   name: string;
@@ -104,38 +103,10 @@ const featuredProjects: Project[] = [
 ];
 
 export function Projects() {
-  const [activeTab, setActiveTab] = useState<"featured" | "github">("featured");
-  const [githubProjects, setGithubProjects] = useState<Project[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<"all" | "fullstack" | "backend" | "automation">("all");
 
-  useEffect(() => {
-    if (activeTab === "github" && githubProjects.length === 0) {
-      setLoading(true);
-      setError(null);
-      fetch("/api/github")
-        .then((res) => {
-          if (!res.ok) throw new Error("Failed to load GitHub repositories.");
-          return res.json();
-        })
-        .then((data) => {
-          setGithubProjects(data);
-        })
-        .catch((err) => {
-          setError(err.message || "Something went wrong.");
-        })
-        .finally(() => {
-          setLoading(false);
-        });
-    }
-  }, [activeTab, githubProjects]);
-
-  const projectsToDisplay = activeTab === "featured" ? featuredProjects : githubProjects;
-
-  const filteredProjects = projectsToDisplay.filter((project) => {
+  const filteredProjects = featuredProjects.filter((project) => {
     // 1. Filter by category
     if (selectedCategory !== "all") {
       const nameLower = project.name.toLowerCase();
@@ -204,45 +175,11 @@ export function Projects() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="flex flex-col items-center text-center mb-12">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Projects</h2>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Featured Projects</h2>
           <div className="h-[3px] w-12 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-full mt-3.5" />
           <p className="mt-4 max-w-2xl text-muted-foreground text-sm sm:text-base">
-            Explore my technical designs. Switch between key featured works and dynamic public GitHub projects.
+            Production AI systems, NLP &amp; ML pipelines, computer-vision APIs, and full-stack web applications.
           </p>
-        </div>
-
-        {/* Tab Filters */}
-        <div className="flex justify-center mb-12">
-          <div className="inline-flex rounded-xl bg-muted p-1.5 border border-border shadow-sm">
-            <button
-              onClick={() => {
-                setActiveTab("featured");
-                setSearchQuery("");
-                setSelectedCategory("all");
-              }}
-              className={`rounded-lg px-5 py-2 text-sm font-medium transition-all ${
-                activeTab === "featured"
-                  ? "bg-background text-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              Featured Work
-            </button>
-            <button
-              onClick={() => {
-                setActiveTab("github");
-                setSearchQuery("");
-                setSelectedCategory("all");
-              }}
-              className={`rounded-lg px-5 py-2 text-sm font-medium transition-all ${
-                activeTab === "github"
-                  ? "bg-background text-foreground shadow-sm font-semibold"
-                  : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              GitHub Repositories
-            </button>
-          </div>
         </div>
 
         {/* Search & Category Filter bar */}
@@ -283,44 +220,11 @@ export function Projects() {
           </div>
         </div>
 
-        {/* Loading Spinner */}
-        {loading && (
-          <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
-            <Loader2 className="h-10 w-10 animate-spin text-indigo-500 mb-3" />
-            <p className="text-sm font-mono">Fetching repositories from GitHub API...</p>
-          </div>
-        )}
-
-        {/* Error Alert */}
-        {error && !loading && (
-          <div className="mx-auto max-w-md border border-destructive/20 bg-destructive/5 rounded-xl p-4 flex gap-3 text-destructive items-start mb-12">
-            <AlertCircle className="h-5 w-5 shrink-0 mt-0.5" />
-            <div>
-              <h4 className="font-semibold text-sm">Failed to Load Repositories</h4>
-              <p className="text-xs mt-1 text-destructive/80 leading-relaxed font-normal">
-                Could not connect to GitHub. Please check your network connection or explore featured work.
-              </p>
-              <Button
-                variant="ghost"
-                size="xs"
-                onClick={() => {
-                  setGithubProjects([]);
-                  setActiveTab("featured");
-                }}
-                className="mt-3 text-destructive border border-destructive/20 hover:bg-destructive/10"
-              >
-                Back to Featured
-              </Button>
-            </div>
-          </div>
-        )}
-
         {/* Projects Grid */}
-        {!loading && !error && (
-          <motion.div
-            layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, idx) => (
                 <motion.div
@@ -389,57 +293,38 @@ export function Projects() {
                       ))}
                     </div>
 
-                    {/* Footer actions & stats */}
-                    <div className="flex items-center justify-between border-t border-border/40 pt-4 mt-auto">
-                      {/* Stats (for GitHub) */}
-                      <div className="flex items-center gap-3 text-xs text-muted-foreground font-mono">
-                        {project.stars !== undefined && project.stars > 0 && (
-                          <div className="flex items-center gap-1">
-                            <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500 border-none" />
-                            <span>{project.stars}</span>
-                          </div>
-                        )}
-                        {project.forks !== undefined && project.forks > 0 && (
-                          <div className="flex items-center gap-1">
-                            <GitFork className="h-3.5 w-3.5" />
-                            <span>{project.forks}</span>
-                          </div>
-                        )}
-                      </div>
+                    {/* Footer actions */}
+                    <div className="flex items-center justify-between gap-2 border-t border-border/40 pt-4 mt-auto">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-muted/40 px-3 py-1.5 text-xs font-semibold text-foreground/90 hover:border-indigo-500/50 hover:bg-indigo-500/10 hover:text-indigo-500 transition-all"
+                      >
+                        <GithubIcon className="h-3.5 w-3.5" />
+                        <span>View on GitHub</span>
+                      </a>
 
-                      {/* Links */}
-                      <div className="flex gap-2">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-lg border border-border bg-card p-1.5 text-muted-foreground hover:border-indigo-500 hover:text-indigo-500 transition-colors shadow-sm"
-                            title="Live Demo"
-                          >
-                            <ExternalLink className="h-4.5 w-4.5" />
-                          </a>
-                        )}
+                      {project.liveUrl && (
                         <a
-                          href={project.githubUrl}
+                          href={project.liveUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="rounded-lg border border-border bg-card p-1.5 text-muted-foreground hover:border-indigo-500 hover:text-indigo-500 transition-colors shadow-sm"
-                          title="GitHub Repository"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 transition-all"
                         >
-                          <GithubIcon className="h-4.5 w-4.5" />
+                          <ExternalLink className="h-3.5 w-3.5" />
+                          <span>Live Demo</span>
                         </a>
-                      </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>
               ))}
             </AnimatePresence>
           </motion.div>
-        )}
 
         {/* Empty Search Result */}
-        {!loading && !error && filteredProjects.length === 0 && (
+        {filteredProjects.length === 0 && (
           <div className="text-center py-16 border border-dashed border-border/80 rounded-2xl bg-muted/5">
             <p className="text-sm text-muted-foreground">No projects found matching your search options.</p>
           </div>
